@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rectangle </title>
+    <style>
+
+        #divinput{
+            background-color: bisque;
+            padding: 10px;
+            margin: 20px auto;
+            max-width: 400px;
+            border-radius: 10px;
+        }
+        #divinput button{
+            margin: 8px;
+            font-size: larger;
+            display: block;
+            width: 200px;
+            margin: 10px auto;
+        }
+
+        body{
+            background-color:lightsteelblue;
+        }
+
+        #divresult{
+            background-color: bisque;
+            padding: 10px;
+            margin: 20px auto;
+            max-width: 400px;
+            border-radius: 10px;
+        }
+
+    </style>
+</head>
+<body>
+    <h2 style="text-align: center;">Calculating Area And Perimeter Of Rectangle Using Prompt </h2>
+        <div id="divinput">
+            <button onclick="startCalc()"> Start Calculating</button>
+        </div>
+
+        <div id="divresult">
+            <h2 style="text-align: center;">Result :</h2><br>
+            <p id="result"></p>
+        </div>
+
+    <script>
+        
+    function startCalc() {
+      var shape = prompt("Choose a shape: circle, rectangle, or square").toLowerCase();
+      var area, perimeter;
+
+      switch(shape) {
+        case "circle":
+          var r = parseFloat(prompt("Enter radius:"));
+          area = Math.PI * r * r;
+          perimeter = 2 * Math.PI * r;
+          break;
+
+        case "rectangle":
+          var l = parseFloat(prompt("Enter length:"));
+          var w = parseFloat(prompt("Enter width:"));
+          area = l * w;
+          perimeter = 2 * (l + w);
+          break;
+
+        case "square":
+          var s = parseFloat(prompt("Enter side:"));
+          area = s * s;
+          perimeter = 4 * s;
+          break;
+
+        default:
+          document.getElementById("result").innerText = "Invalid shape!";
+          return;
+      }
+
+      document.getElementById("result").innerText =
+        "Shape: " + shape +
+        " | Area = " + area.toFixed(2) +
+        " | Perimeter = " + perimeter.toFixed(2);
+    }
+  
+    </script>
+</body>
+</html>
